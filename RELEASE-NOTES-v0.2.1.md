@@ -4,7 +4,7 @@ Fix the launch refusal after the game update: v0.2.0 rejected the new executable
 
 Supports Windows x64 Steam app 2288340, build **26002268** only. The supported game executable is **551,201,904 bytes**, SHA-256 `3E47FD42858D1F2B81E59D7F57394A014C0EB6AAF4C02EE3DA351B6A42936BE2`. Unknown builds remain refused; v0.2.0 remains available for the previous build 25201480.
 
-Close AC8, leave Steam running, extract the ZIP, and run `dist/v0.2.1/AC8NoIntroHUD.exe` or `Launch-Intro-and-HUD.cmd`. Keep the launcher open until the game exits. Use offline campaign/single-player. `--no-hud` selects startup skip alone; Ctrl+Alt+F8 toggles only the HUD while the game is foreground.
+Close AC8, leave Steam running, extract the ZIP, and run `AC8NoIntroHUD.exe` or `Launch-Intro-and-HUD.cmd` from the extracted folder. Keep the launcher open until the game exits. Use offline campaign/single-player. `--no-hud` selects startup skip alone; Ctrl+Alt+F8 toggles only the HUD while the game is foreground.
 
 The `.cmd` launchers pause only on failure so launch errors remain visible. Desktop shortcuts can target `Launch-Intro-and-HUD.cmd` for this behavior.
 

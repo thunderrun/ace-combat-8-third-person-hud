@@ -21,7 +21,7 @@ The full executable hash, PE layout, Steam build, and five instruction contexts 
 Download the v0.2.1 ZIP from [Releases](https://github.com/thunderrun/ace-combat-8-third-person-hud/releases) and extract it into a separate writable folder. The repository copy is under `dist/v0.2.1`.
 
 1. Close ACE COMBAT 8 and let any previous mod launcher finish cleanup. Leave Steam running and signed in.
-2. Run `dist/v0.2.1/AC8NoIntroHUD.exe` or `dist/v0.2.1/Launch-Intro-and-HUD.cmd` for both features.
+2. Run `AC8NoIntroHUD.exe` or `Launch-Intro-and-HUD.cmd` from the extracted folder for both features. Repository users can find these files in `dist/v0.2.1`.
 3. Enter campaign or a single-player free mission and switch to chase view using your configured camera control.
 4. Keep the launcher open until the game exits. **Ctrl+Alt+F8** toggles only the four HUD changes while the game has focus; startup skip stays enabled.
 
