@@ -22,11 +22,11 @@
 
 namespace fs = std::filesystem;
 constexpr wchar_t kDefaultGame[] = L"C:\\Program Files (x86)\\Steam\\steamapps\\common\\ACE COMBAT 8\\Game\\Binaries\\Win64\\AceCombat8.exe";
-constexpr char kExpectedHash[] = "51510E2A520565DBE81FB0D569E95CD4393077ACAAA859371489B80B8128829F";
-constexpr uint64_t kExpectedSize = 555102832;
+constexpr char kExpectedHash[] = "3E47FD42858D1F2B81E59D7F57394A014C0EB6AAF4C02EE3DA351B6A42936BE2";
+constexpr uint64_t kExpectedSize = 551201904;
 constexpr uint64_t kImageBase = 0x140000000;
-constexpr char kBuild[] = "25201480";
-constexpr char kVersion[] = "0.2.0";
+constexpr char kBuild[] = "26002268";
+constexpr char kVersion[] = "0.2.1";
 
 struct Handle {
     HANDLE value = nullptr;
@@ -112,15 +112,15 @@ std::vector<uint8_t> hexBytes(const char* text) {
 }
 struct Site { const char* name; uint32_t guardRva; uint32_t patchRva; uint8_t original, replacement; std::vector<uint8_t> guard; };
 const std::vector<Site> kSites = {
-    {"pitch", 0x72F15BC, 0x72F15CD, 2, 3, hexBytes("00 48 8b cf e8 9b 4f 62 00 48 8b 8f 60 04 00 00 3c 02 48 8b 01 72 19 b2 01 48 8b 9c 24 c0 00 00 00 48 81 c4 b0 00 00 00 5f 48 ff a0 c8 02 00 00")},
-    {"compass", 0x7243E0A, 0x7243E1B, 2, 3, hexBytes("cd 02 00 00 48 8b cb e8 4a 27 6d 00 48 8b 4e 10 3c 02 48 8b 01 72 28 b2 01 ff 90 c8 02 00 00 48 8b 4e 18 b2 01 48 8b 01 48 8b 9c 24 90 00 00 00")},
-    {"speed_altitude_tapes", 0x72F0E4A, 0x72F0E5B, 1, 2, hexBytes("85 ff 0f 84 be 04 00 00 48 8b cb e8 06 57 62 00 3c 01 0f 87 d3 04 00 00 48 8b ce e8 56 aa a2 00 84 c0 0f 84 c3 04 00 00 48 8b 07 b2 04 4c 89 a4")},
-    {"whisky_mark", 0x72F0576, 0x72F0587, 1, 2, hexBytes("20 49 8b ce e8 e1 5f 62 00 49 8b 8e 58 04 00 00 3c 01 b2 04 48 8b 01 76 02 b2 01 ff 90 c8 02 00 00 49 8b ce e8 a1 0f 00 00 49 8b 06 49 8b ce ff")}
+    {"pitch", 0x72dddbc, 0x72dddcd, 2, 3, hexBytes("00 48 8B CF E8 5B 66 62 00 48 8B 8F 60 04 00 00 3C 02 48 8B 01 72 19 B2 01 48 8B 9C 24 C0 00 00 00 48 81 C4 B0 00 00 00 5F 48 FF A0 C8 02 00 00")},
+    {"compass", 0x723047a, 0x723048b, 2, 3, hexBytes("CD 02 00 00 48 8B CB E8 9A 3F 6D 00 48 8B 4E 10 3C 02 48 8B 01 72 28 B2 01 FF 90 C8 02 00 00 48 8B 4E 18 B2 01 48 8B 01 48 8B 9C 24 90 00 00 00")},
+    {"speed_altitude_tapes", 0x72dd64a, 0x72dd65b, 1, 2, hexBytes("85 FF 0F 84 BE 04 00 00 48 8B CB E8 C6 6D 62 00 3C 01 0F 87 D3 04 00 00 48 8B CE E8 C6 DC A2 00 84 C0 0F 84 C3 04 00 00 48 8B 07 B2 04 4C 89 A4")},
+    {"whisky_mark", 0x72dcd76, 0x72dcd87, 1, 2, hexBytes("20 49 8B CE E8 A1 76 62 00 49 8B 8E 58 04 00 00 3C 01 B2 04 48 8B 01 76 02 B2 01 FF 90 C8 02 00 00 49 8B CE E8 A1 0F 00 00 49 8B 06 49 8B CE FF")}
 };
 
 const std::vector<Site> kIntroSites = {
-    {"startup_notice_empty_array_branch",0x07B4EFF9,0x07B4F018,0x84,0x81,
-     hexBytes("E8 C2 12 B9 F9 49 83 C6 30 48 83 C5 30 4D 3B F7 75 A5 48 8B 5C 24 20 83 BE F8 06 00 00 00 0F 84 BA 00 00 00 8B 46 08 C1 E8 1E F6 D0 A8 01 74 6D")}
+    {"startup_notice_empty_array_branch",0x7b3eab9,0x7b3ead8,0x84,0x81,
+     hexBytes("E8 C2 24 BA F9 49 83 C6 30 48 83 C5 30 4D 3B F7 75 A5 48 8B 5C 24 20 83 BE F8 06 00 00 00 0F 84 BA 00 00 00 8B 46 08 C1 E8 1E F6 D0 A8 01 74 6D")}
 };
 std::vector<Site> startupSites(bool hudEnabled) {
     auto sites=kIntroSites;if(hudEnabled)sites.insert(sites.end(),kSites.begin(),kSites.end());return sites;
@@ -131,7 +131,7 @@ void verifyIntroSemantics() {
     const auto compare=hexBytes("83 BE F8 06 00 00 00");
     require(std::equal(compare.begin(),compare.end(),site.guard.begin()+23)&&site.guard[i-1]==0x0f&&site.guard[i]==0x84,"Startup JZ is not immediately preceded by CMP count,0.");
     int32_t relative=0;memcpy(&relative,site.guard.data()+i+1,sizeof(relative));
-    require(int64_t(site.patchRva-1)+6+relative==0x07B4F0D7,"Unexpected startup completion branch target.");
+    require(int64_t(site.patchRva-1)+6+relative==0x07B3EB97,"Unexpected startup completion branch target.");
     // CMP x,0 computes x-0=x. The signed-overflow expression is zero for all x.
     for(uint32_t x:{0u,1u,2u,0x7fffffffu,0x80000000u,0xffffffffu}) {
         uint32_t result=x-0u;bool overflow=((x^0u)&(x^result)&0x80000000u)!=0;
@@ -177,7 +177,7 @@ PEInfo filePE(HANDLE file) {
     require(dos.e_magic==IMAGE_DOS_SIGNATURE && dos.e_lfanew>0 && dos.e_lfanew<0x100000, "Invalid DOS/PE header.");
     PEInfo pe{}; pe.header=fileStruct<IMAGE_NT_HEADERS64>(file,dos.e_lfanew);
     require(pe.header.Signature==IMAGE_NT_SIGNATURE && pe.header.FileHeader.Machine==IMAGE_FILE_MACHINE_AMD64 && pe.header.OptionalHeader.Magic==IMAGE_NT_OPTIONAL_HDR64_MAGIC, "Requires a Windows AMD64 PE image.");
-    require(pe.header.OptionalHeader.ImageBase==kImageBase && pe.header.OptionalHeader.SizeOfImage>0x07B4F040, "Unexpected executable PE layout.");
+    require(pe.header.OptionalHeader.ImageBase==kImageBase && pe.header.OptionalHeader.SizeOfImage>0x07B3EBA0, "Unexpected executable PE layout.");
     require(pe.header.FileHeader.NumberOfSections>0 && pe.header.FileHeader.NumberOfSections<100, "Invalid PE section count.");
     auto offset=uint64_t(dos.e_lfanew)+24+pe.header.FileHeader.SizeOfOptionalHeader;
     for (unsigned i=0;i<pe.header.FileHeader.NumberOfSections;i++) pe.sections.push_back(fileStruct<IMAGE_SECTION_HEADER>(file,offset+i*sizeof(IMAGE_SECTION_HEADER)));
@@ -201,11 +201,11 @@ void verifyBuildManifest(const fs::path& game, Report& report) {
         require(m[1].str()==kBuild,"Unsupported Steam buildid: "+m[1].str());
         report.line("Steam manifest buildid verified: "+m[1].str()); return;
     }
-    report.line("Steam manifest unavailable; exact SHA256 identifies supported build 25201480.");
+    report.line("Steam manifest unavailable; exact SHA256 identifies supported build 26002268.");
 }
 void verifyFile(HANDLE file, const fs::path& game, Report& report) {
     LARGE_INTEGER size{}; require(GetFileSizeEx(file,&size),"Cannot read executable size.");
-    require(uint64_t(size.QuadPart)==kExpectedSize,"Unsupported executable size.");
+    require(uint64_t(size.QuadPart)==kExpectedSize,"Unsupported executable size; a game update may require a newer launcher. No process memory was changed.");
     report.line("Computing full executable SHA256..."); report.hash=sha256(file); hashGuard(report.hash);
     auto pe=filePE(file);
     verifyIntroSemantics();
@@ -361,7 +361,7 @@ uintptr_t suspendedImageBase(HANDLE process,HANDLE thread) {
     auto dosBytes=remoteRead(process,base,sizeof(IMAGE_DOS_HEADER));IMAGE_DOS_HEADER dos{};memcpy(&dos,dosBytes.data(),sizeof(dos));
     require(dos.e_magic==IMAGE_DOS_SIGNATURE&&dos.e_lfanew>0&&dos.e_lfanew<0x100000,"Child DOS header invalid.");
     auto ntBytes=remoteRead(process,base+dos.e_lfanew,sizeof(IMAGE_NT_HEADERS64));IMAGE_NT_HEADERS64 nt{};memcpy(&nt,ntBytes.data(),sizeof(nt));
-    require(nt.Signature==IMAGE_NT_SIGNATURE&&nt.FileHeader.Machine==IMAGE_FILE_MACHINE_AMD64&&nt.OptionalHeader.ImageBase==kImageBase&&nt.OptionalHeader.SizeOfImage>0x07B4F040,"Child PE image mismatch.");
+    require(nt.Signature==IMAGE_NT_SIGNATURE&&nt.FileHeader.Machine==IMAGE_FILE_MACHINE_AMD64&&nt.OptionalHeader.ImageBase==kImageBase&&nt.OptionalHeader.SizeOfImage>0x07B3EBA0,"Child PE image mismatch.");
     PROCESS_PROTECTION_LEVEL_INFORMATION protection{};
     winCheck(GetProcessInformation(process,ProcessProtectionLevelInfo,&protection,sizeof(protection))!=FALSE,"Cannot query child process protection");
     require(protection.ProtectionLevel==PROTECTION_LEVEL_NONE,"Refusing a protected child process.");

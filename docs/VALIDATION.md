@@ -1,6 +1,26 @@
 # Validation and testing scope
 
-## Version 0.2.0, 13 October 2026
+## Version 0.2.1, 3 November 2026
+
+The installed game updated from Steam build 25201480 to 26002268. v0.2.0 refused the changed executable with `Unsupported executable size.` before creating a game process.
+
+v0.2.1 passed the new executable's full SHA-256, size, Steam build, AMD64 PE layout, startup comparison/branch target, and all five instruction-context checks. The supported executable is 551,201,904 bytes with SHA-256 `3E47FD42858D1F2B81E59D7F57394A014C0EB6AAF4C02EE3DA351B6A42936BE2`. The five guarded sites were relocated and checked against the installed executable; the replacement byte values are unchanged. An independent comparison matched ten old/new code regions after relocation normalization, including the four HUD routines, camera getter and validity checks, and startup completion/transition code.
+
+All **21 synthetic cross-process checks passed**, including camera-gate acceptance, executed startup branch behavior, guarded writes and readback, rollback, page protections, foreign-byte preservation, and HUD toggling that preserves startup skip. These checks use a synthetic child and do not establish game startup or visual behavior.
+
+The repaired desktop shortcut launched v0.2.1 and the game. Launcher readback showed the startup patch and all four HUD patches active; the game process remained active and responding. The user confirmed the game opened successfully from the repaired desktop shortcut. The game displayed an NVIDIA driver download advisory; selecting No continued without a driver change.
+
+This session did not continuously capture the startup-logo sequence or freshly verify flight HUD visibility/motion/alignment, camera cycling, or mission transitions. The game was left running for the user, so normal exit was not tested in this session. No independent visual title/main-menu assertion is made beyond the user's successful-opening confirmation. Historical results below apply only to their named launcher and game builds.
+
+The tested v0.2.1 launcher SHA-256 is:
+
+```text
+CCB1C15022731F06A0DDB94FAB4803F3F903A82CC269991427ADFBD24A482A97
+```
+
+Sanitized current checks are recorded in [PUBLICATION-CHECKS.json](PUBLICATION-CHECKS.json).
+
+## Historical version 0.2.0, 13 October 2026
 
 The final v0.2.0 launcher passed the supported executable's full SHA-256, size, Steam build, AMD64 PE layout, startup comparison/branch target, and all five instruction-context checks. Its source and build script match the tested package, subject to the repository's text newline normalization.
 
@@ -34,4 +54,4 @@ That frame establishes visibility for v0.1.1, whose four HUD byte changes are id
 
 ## Remaining visual assessment
 
-Using v0.2.0, check chase-view instruments through changing pitch, bank, heading, speed, and altitude. Compare Ctrl+Alt+F8 enabled/disabled views in the same flight, then check camera cycling, freelook, target tracking, FOV changes, pause/cutscenes, restart, and mission transitions. Check startup skip alone with `--no-hud` as a separate launch mode.
+Using v0.2.1 on build 26002268, visually confirm skipped logos and check chase-view instruments through changing pitch, bank, heading, speed, and altitude. Compare Ctrl+Alt+F8 enabled/disabled views in the same flight, then check camera cycling, freelook, target tracking, FOV changes, pause/cutscenes, restart, and mission transitions. Check startup skip alone with `--no-hud` as a separate launch mode.

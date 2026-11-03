@@ -1,8 +1,8 @@
 {
-  "mod_version": "0.2.0",
-  "publication_date": "2026-10-13",
-  "mod_executable_sha256": "5880CC277A9A3D08F45A54E0170BEFD0FE21886A120DE74ECBA79880B1FAB3F1",
-  "source_lf_sha256": "09224EF25AEB1E2E2786D846C49B6D0D016D5B89D699895828F5D985BB47513F",
+  "mod_version": "0.2.1",
+  "publication_date": "2026-11-03",
+  "mod_executable_sha256": "CCB1C15022731F06A0DDB94FAB4803F3F903A82CC269991427ADFBD24A482A97",
+  "source_lf_sha256": "4BF7B5BA40B9D39174904C7CE02DC3E0AB89D7B7FCA9E6C808B9AA481ABF0896",
   "build_script_lf_sha256": "02A35111F5BAB948EA8CA47C47D98F73DA31A2E7A4B0F667145E40C0FB37461B",
   "source_and_script_match_tested_package_after_newline_normalization": true,
   "self_test": {
@@ -35,11 +35,12 @@
   },
   "installed_build_verification": {
     "state": "static_verified",
-    "steam_build": "25201480",
-    "game_executable_sha256": "51510E2A520565DBE81FB0D569E95CD4393077ACAAA859371489B80B8128829F",
+    "steam_build": "26002268",
+    "game_executable_sha256": "3E47FD42858D1F2B81E59D7F57394A014C0EB6AAF4C02EE3DA351B6A42936BE2",
     "instruction_contexts_checked": 5,
     "startup_compare_zero_and_completion_target_checked": true,
-    "game_launched": false
+    "game_launched": false,
+    "game_executable_size": 551201904
   },
   "v0_2_0_runtime": {
     "date": "2026-10-13",
@@ -102,5 +103,31 @@
     "game binaries and cooked assets",
     "saves",
     "third-party toolchains"
-  ]
+  ],
+  "v0_2_1_static_relocation": {
+    "regions_compared": 10,
+    "all_normalized_instruction_sequences_match": true,
+    "all_internal_branch_targets_match": true,
+    "runtime_uses_exact_guards_not_wildcards": true
+  },
+  "v0_2_1_runtime": {
+    "date": "2026-11-03",
+    "desktop_shortcut_launch_tested": true,
+    "successful_game_open_user_confirmed": true,
+    "startup_notice_patch_readback_active": true,
+    "four_hud_patch_readbacks_active": true,
+    "game_left_running_for_user": true,
+    "normal_exit_tested": false,
+    "installed_executable_hash_unchanged": true,
+    "existing_engine_ini_unchanged": true,
+    "existing_game_user_settings_ini_unchanged": true,
+    "startup_logo_sequence_visually_verified": false,
+    "flight_hud_visual_verified": false,
+    "dynamic_telemetry_verified": false,
+    "alignment_sweeps_verified": false,
+    "campaign_transitions_verified": false,
+    "game_files_modified_by_launcher": false,
+    "saves_written_by_launcher": false,
+    "graphics_driver_changed": false
+  }
 }

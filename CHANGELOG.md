@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.1 - 2026-11-03
+
+- Restore launcher compatibility after the Steam update to build 26002268 changed the executable and moved the startup/HUD code.
+- Pin the new executable size and SHA-256; relocate and revalidate all five guarded patch sites and the startup completion target.
+- Preserve the existing memory-only patch behavior, rollback, exact readback, and anti-cheat checks. Unknown builds remain refused.
+- Keep launch errors visible in the command wrappers; successful sessions close without an extra pause.
+- Pass supported-build verification and all 21 synthetic cross-process checks; compare ten old/new code regions after relocation normalization.
+- Record user-confirmed successful game opening from the repaired desktop shortcut and all five active patch readbacks. Fresh startup-logo and flight HUD visual checks remain pending; the game was left running.
+
 ## 0.2.0 - 2026-10-13
 
 - Add startup notice skip through a guarded one-byte native completion branch patch, with no game-folder installation.
