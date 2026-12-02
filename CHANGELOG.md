@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.2 - 2026-12-02
+
+- Restore launcher compatibility after the Steam update to build 26581806 changed the executable and moved the startup/HUD code.
+- Pin the new executable size (551,534,192 bytes) and SHA-256; relocate and revalidate all five guarded patch sites and the startup completion target (`0x07B59517`).
+- Preserve the existing memory-only patch behavior, rollback, exact readback, and anti-cheat checks. Unknown builds remain refused.
+- Pass supported-build verification (`--verify`) and all 21 synthetic cross-process checks (`--self-test`).
+- Compare ten baseline/new code regions after relocation normalization: eight regions match identically, and the two adjacent startup widget regions match in instruction count and control flow with uniform `+0x8` vtable slot shifts (plus one `-0x20` member offset in a sibling function past `startup_transition_callee`).
+- Live game launch, skipped-logo visual confirmation, and chase-view flight HUD visual verification remain pending user testing.
+
 ## 0.2.1 - 2026-11-03
 
 - Restore launcher compatibility after the Steam update to build 26002268 changed the executable and moved the startup/HUD code.

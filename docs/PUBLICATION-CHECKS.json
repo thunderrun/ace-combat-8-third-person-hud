@@ -1,8 +1,8 @@
 {
-  "mod_version": "0.2.1",
-  "publication_date": "2026-11-03",
-  "mod_executable_sha256": "CCB1C15022731F06A0DDB94FAB4803F3F903A82CC269991427ADFBD24A482A97",
-  "source_lf_sha256": "4BF7B5BA40B9D39174904C7CE02DC3E0AB89D7B7FCA9E6C808B9AA481ABF0896",
+  "mod_version": "0.2.2",
+  "publication_date": "2026-12-02",
+  "mod_executable_sha256": "765982835CCBC9A03A5783D8F1C259D706D80A7492D5374A636C377EF78EAADC",
+  "source_lf_sha256": "4248A50C1677204C4F2CAB5C46C9A1BDA17F83BEA0CCB2DA7C0833979EE1E429",
   "build_script_lf_sha256": "02A35111F5BAB948EA8CA47C47D98F73DA31A2E7A4B0F667145E40C0FB37461B",
   "source_and_script_match_tested_package_after_newline_normalization": true,
   "self_test": {
@@ -35,12 +35,12 @@
   },
   "installed_build_verification": {
     "state": "static_verified",
-    "steam_build": "26002268",
-    "game_executable_sha256": "3E47FD42858D1F2B81E59D7F57394A014C0EB6AAF4C02EE3DA351B6A42936BE2",
+    "steam_build": "26581806",
+    "game_executable_sha256": "388CF1CD0E9EF5C4ED3D447451C3E203DC3BF93AABB93E23948C1D5DF0AE608F",
     "instruction_contexts_checked": 5,
     "startup_compare_zero_and_completion_target_checked": true,
     "game_launched": false,
-    "game_executable_size": 551201904
+    "game_executable_size": 551534192
   },
   "v0_2_0_runtime": {
     "date": "2026-10-13",
@@ -129,5 +129,29 @@
     "game_files_modified_by_launcher": false,
     "saves_written_by_launcher": false,
     "graphics_driver_changed": false
+  },
+  "v0_2_2_static_relocation": {
+    "regions_compared": 10,
+    "regions_normalized_exact_match": 8,
+    "all_instruction_counts_match": true,
+    "all_internal_branch_targets_match": true,
+    "non_relocation_differences": "startup_progress (2 vtable slot +0x8 shifts) and startup_transition_callee 0x200-byte window (6 vtable slot +0x8 shifts; 1 member offset -0x20 in adjacent sibling function past tail jump)",
+    "runtime_uses_exact_guards_not_wildcards": true
+  },
+  "v0_2_2_runtime": {
+    "date": "2026-12-02",
+    "desktop_shortcut_launch_tested": false,
+    "successful_game_open_user_confirmed": false,
+    "startup_notice_patch_readback_active": false,
+    "four_hud_patch_readbacks_active": false,
+    "normal_exit_tested": false,
+    "installed_executable_hash_unchanged": true,
+    "startup_logo_sequence_visually_verified": false,
+    "flight_hud_visual_verified": false,
+    "dynamic_telemetry_verified": false,
+    "alignment_sweeps_verified": false,
+    "campaign_transitions_verified": false,
+    "game_files_modified_by_launcher": false,
+    "saves_written_by_launcher": false
   }
 }

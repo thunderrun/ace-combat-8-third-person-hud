@@ -1,24 +1,24 @@
 # Native startup and HUD changes
 
-Version 0.2.1 targets Steam build 26002268 and the exact executable hash in the README. Addresses are RVAs relative to the loaded game module.
+Version 0.2.2 targets Steam build 26581806 and the exact executable hash in the README. Addresses are RVAs relative to the loaded game module.
 
 | Change | Byte RVA | Original | Replacement |
 | --- | --- | --- | --- |
-| Startup notice completion branch | `0x07B3EAD8` | `84` | `81` |
-| Pitch ladder | `0x072DDDCD` | `02` | `03` |
-| Compass | `0x0723048B` | `02` | `03` |
-| Speed and altitude tapes | `0x072DD65B` | `01` | `02` |
-| Aircraft reference / whisky mark | `0x072DCD87` | `01` | `02` |
+| Startup notice completion branch | `0x07B59458` | `84` | `81` |
+| Pitch ladder | `0x072EB99D` | `02` | `03` |
+| Compass | `0x07236E4B` | `02` | `03` |
+| Speed and altitude tapes | `0x072EB22B` | `01` | `02` |
+| Aircraft reference / whisky mark | `0x072EA957` | `01` | `02` |
 
-The five sites were relocated for the new build. Their guarded instruction bytes match the earlier sites except for changed relative `CALL` displacements; the replacement values and branch behavior remain unchanged. An independent old/new comparison matched ten code regions after relocation normalization, including the four HUD routines, camera getter and validity checks, and startup completion/transition code. The launcher pins the new full executable hash and each exact relocated guard instead of accepting arbitrary signature matches at runtime.
+The five sites were relocated for the new build. Their guarded instruction bytes match the earlier sites except for changed relative `CALL` displacements; the replacement values and branch behavior remain unchanged. A 10-region comparison against the baseline build matched eight code regions identically after relocation normalization (the four HUD routines, camera getter, tape flight validity check, startup neighborhood, and startup completion path); the remaining two regions (`startup_progress` and the `startup_transition_callee` window) matched in instruction count and control flow with zero internal branch target differences, differing only by uniform `+0x8` vtable slot shifts (and one `-0x20` field offset in an adjacent sibling function past `startup_transition_callee`). The launcher pins the new full executable hash and each exact relocated guard instead of accepting arbitrary signature matches at runtime.
 
 ## Startup skip
 
-`LiveMenuMainNoticeScreenWidget` compares its local sequence count with zero at RVA `0x07B3EAD0`, immediately followed by `JZ` at `0x07B3EAD7`. The patch changes the second opcode byte from `84` to `81`, making it `JNO` with the same displacement and completion target, RVA `0x07B3EB97`.
+`LiveMenuMainNoticeScreenWidget` compares its local sequence count with zero at RVA `0x07B59450`, immediately followed by `JZ` at `0x07B59457`. The patch changes the second opcode byte from `84` to `81`, making it `JNO` with the same displacement and completion target, RVA `0x07B59517`.
 
 `CMP x,0` computes `x-0=x`, so its signed overflow flag is always clear. The patched `JNO` therefore takes the existing native completion path for every sequence count. That path requests state 3 and returns through the common cleanup epilogue. The sequence array and its owned references remain intact for normal cleanup.
 
-A 48-byte guard begins at RVA `0x07B3EAB9`; the changed byte is at guard offset 31. The hash and guard also establish the required zero comparison and unchanged target. No campaign cinematic routine is patched. The suite executes a synthetic zero-comparison branch before and after the opcode change, including zero, nonzero, and high-bit counts.
+A 48-byte guard begins at RVA `0x07B59439`; the changed byte is at guard offset 31. The hash and guard also establish the required zero comparison and unchanged target. No campaign cinematic routine is patched. The suite executes a synthetic zero-comparison branch before and after the opcode change, including zero, nonzero, and high-bit counts.
 
 ## HUD gates
 
