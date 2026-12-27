@@ -1,14 +1,15 @@
 {
-  "mod_version": "0.2.2",
-  "publication_date": "2026-12-02",
-  "mod_executable_sha256": "765982835CCBC9A03A5783D8F1C259D706D80A7492D5374A636C377EF78EAADC",
-  "source_lf_sha256": "4248A50C1677204C4F2CAB5C46C9A1BDA17F83BEA0CCB2DA7C0833979EE1E429",
+  "mod_version": "0.2.3",
+  "publication_date": "2026-12-27",
+  "mod_executable_sha256": "D2B9EED7842937EFBCB28101760F21649FCE3FD5368F369CD44C8E39846FE462",
+  "source_lf_sha256": "43DC1270A4158A3F7F14EE2F09CFAF5959AD53434CA4C3FB589D63B57B14A87A",
   "build_script_lf_sha256": "02A35111F5BAB948EA8CA47C47D98F73DA31A2E7A4B0F667145E40C0FB37461B",
   "source_and_script_match_tested_package_after_newline_normalization": true,
   "self_test": {
     "state": "self_test_passed",
-    "checks_passed": 21,
+    "checks_passed": 22,
     "checks": [
+      "all four HUD comparisons use the expected camera getter and patch offsets",
       "all 256 camera values: only mode 2 acceptance changes at each gate",
       "cross-process original context read",
       "BCrypt full-file SHA256 matches the known abc test vector",
@@ -35,12 +36,14 @@
   },
   "installed_build_verification": {
     "state": "static_verified",
-    "steam_build": "26581806",
-    "game_executable_sha256": "388CF1CD0E9EF5C4ED3D447451C3E203DC3BF93AABB93E23948C1D5DF0AE608F",
+    "steam_build": "27524536",
+    "game_executable_sha256": "B44172256587EC1C297AE4984575483CF834CE06B716F1B36A64C5805E4B1634",
     "instruction_contexts_checked": 5,
     "startup_compare_zero_and_completion_target_checked": true,
     "game_launched": false,
-    "game_executable_size": 551534192
+    "game_executable_size": 533229168,
+    "pe_image_size": "0x2047F000",
+    "hud_camera_getter_checked": true
   },
   "v0_2_0_runtime": {
     "date": "2026-10-13",
@@ -146,6 +149,33 @@
     "four_hud_patch_readbacks_active": false,
     "normal_exit_tested": false,
     "installed_executable_hash_unchanged": true,
+    "startup_logo_sequence_visually_verified": false,
+    "flight_hud_visual_verified": false,
+    "dynamic_telemetry_verified": false,
+    "alignment_sweeps_verified": false,
+    "campaign_transitions_verified": false,
+    "game_files_modified_by_launcher": false,
+    "saves_written_by_launcher": false
+  },
+  "v0_2_3_static_relocation": {
+    "previous_steam_build": "26581806",
+    "unique_context_matches": 5,
+    "guard_bytes_per_site": 48,
+    "only_relative_call_displacements_changed": true,
+    "shared_hud_camera_getter_rva": "0x07914B90",
+    "startup_completion_rva": "0x07B50807",
+    "runtime_uses_exact_guards_not_wildcards": true,
+    "incorrect_camera_target_rejected_by_verify_and_self_test": true
+  },
+  "v0_2_3_runtime": {
+    "date": "2026-12-27",
+    "desktop_shortcut_launch_tested": true,
+    "shader_compilation_screen_observed": true,
+    "startup_notice_patch_readback_active": true,
+    "four_hud_patch_readbacks_active": true,
+    "installed_executable_hash_unchanged": true,
+    "title_screen_observed": false,
+    "normal_exit_tested": false,
     "startup_logo_sequence_visually_verified": false,
     "flight_hud_visual_verified": false,
     "dynamic_telemetry_verified": false,

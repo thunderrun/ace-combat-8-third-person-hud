@@ -22,11 +22,14 @@
 
 namespace fs = std::filesystem;
 constexpr wchar_t kDefaultGame[] = L"C:\\Program Files (x86)\\Steam\\steamapps\\common\\ACE COMBAT 8\\Game\\Binaries\\Win64\\AceCombat8.exe";
-constexpr char kExpectedHash[] = "388CF1CD0E9EF5C4ED3D447451C3E203DC3BF93AABB93E23948C1D5DF0AE608F";
-constexpr uint64_t kExpectedSize = 551534192;
+constexpr char kExpectedHash[] = "B44172256587EC1C297AE4984575483CF834CE06B716F1B36A64C5805E4B1634";
+constexpr uint64_t kExpectedSize = 533229168;
 constexpr uint64_t kImageBase = 0x140000000;
-constexpr char kBuild[] = "26581806";
-constexpr char kVersion[] = "0.2.2";
+constexpr uint32_t kExpectedImageSize = 0x2047F000;
+constexpr uint32_t kCameraGetterRva = 0x07914B90;
+constexpr uint32_t kStartupCompletionRva = 0x07B50807;
+constexpr char kBuild[] = "27524536";
+constexpr char kVersion[] = "0.2.3";
 
 struct Handle {
     HANDLE value = nullptr;
@@ -112,18 +115,34 @@ std::vector<uint8_t> hexBytes(const char* text) {
 }
 struct Site { const char* name; uint32_t guardRva; uint32_t patchRva; uint8_t original, replacement; std::vector<uint8_t> guard; };
 const std::vector<Site> kSites = {
-    {"pitch", 0x72eb98c, 0x72eb99d, 2, 3, hexBytes("00 48 8B CF E8 AB 18 63 00 48 8B 8F 60 04 00 00 3C 02 48 8B 01 72 19 B2 01 48 8B 9C 24 C0 00 00 00 48 81 C4 B0 00 00 00 5F 48 FF A0 C8 02 00 00")},
-    {"compass", 0x7236e3a, 0x7236e4b, 2, 3, hexBytes("CD 02 00 00 48 8B CB E8 FA 63 6E 00 48 8B 4E 10 3C 02 48 8B 01 72 28 B2 01 FF 90 C8 02 00 00 48 8B 4E 18 B2 01 48 8B 01 48 8B 9C 24 90 00 00 00")},
-    {"speed_altitude_tapes", 0x72eb21a, 0x72eb22b, 1, 2, hexBytes("85 FF 0F 84 BE 04 00 00 48 8B CB E8 16 20 63 00 3C 01 0F 87 D3 04 00 00 48 8B CE E8 26 C4 A3 00 84 C0 0F 84 C3 04 00 00 48 8B 07 B2 04 4C 89 A4")},
-    {"whisky_mark", 0x72ea946, 0x72ea957, 1, 2, hexBytes("20 49 8B CE E8 F1 28 63 00 49 8B 8E 58 04 00 00 3C 01 B2 04 48 8B 01 76 02 B2 01 FF 90 C8 02 00 00 49 8B CE E8 A1 0F 00 00 49 8B 06 49 8B CE FF")}
+    {"pitch", 0x72e462c, 0x72e463d, 2, 3, hexBytes("00 48 8B CF E8 5B 05 63 00 48 8B 8F 60 04 00 00 3C 02 48 8B 01 72 19 B2 01 48 8B 9C 24 C0 00 00 00 48 81 C4 B0 00 00 00 5F 48 FF A0 C8 02 00 00")},
+    {"compass", 0x722fc7a, 0x722fc8b, 2, 3, hexBytes("CD 02 00 00 48 8B CB E8 0A 4F 6E 00 48 8B 4E 10 3C 02 48 8B 01 72 28 B2 01 FF 90 C8 02 00 00 48 8B 4E 18 B2 01 48 8B 01 48 8B 9C 24 90 00 00 00")},
+    {"speed_altitude_tapes", 0x72e3eba, 0x72e3ecb, 1, 2, hexBytes("85 FF 0F 84 BE 04 00 00 48 8B CB E8 C6 0C 63 00 3C 01 0F 87 D3 04 00 00 48 8B CE E8 76 A8 A3 00 84 C0 0F 84 C3 04 00 00 48 8B 07 B2 04 4C 89 A4")},
+    {"whisky_mark", 0x72e35e6, 0x72e35f7, 1, 2, hexBytes("20 49 8B CE E8 A1 15 63 00 49 8B 8E 58 04 00 00 3C 01 B2 04 48 8B 01 76 02 B2 01 FF 90 C8 02 00 00 49 8B CE E8 A1 0F 00 00 49 8B 06 49 8B CE FF")}
 };
 
 const std::vector<Site> kIntroSites = {
-    {"startup_notice_empty_array_branch",0x7b59439,0x7b59458,0x84,0x81,
-     hexBytes("E8 E2 CB B8 F9 49 83 C6 30 48 83 C5 30 4D 3B F7 75 A5 48 8B 5C 24 20 83 BE F8 06 00 00 00 0F 84 BA 00 00 00 8B 46 08 C1 E8 1E F6 D0 A8 01 74 6D")}
+    {"startup_notice_empty_array_branch",0x7b50729,0x7b50748,0x84,0x81,
+     hexBytes("E8 F2 58 B9 F9 49 83 C6 30 48 83 C5 30 4D 3B F7 75 A5 48 8B 5C 24 20 83 BE F8 06 00 00 00 0F 84 BA 00 00 00 8B 46 08 C1 E8 1E F6 D0 A8 01 74 6D")}
 };
 std::vector<Site> startupSites(bool hudEnabled) {
     auto sites=kIntroSites;if(hudEnabled)sites.insert(sites.end(),kSites.begin(),kSites.end());return sites;
+}
+void verifyHudLayout() {
+    // The four camera comparisons consume the same getter's return value.
+    constexpr std::array<size_t,4> callOffsets{4,7,11,4};
+    require(kSites.size()==callOffsets.size(),"Unexpected HUD site count.");
+    for (size_t i=0;i<kSites.size();++i) {
+        const auto& site=kSites[i];
+        const size_t call=callOffsets[i];
+        require(site.guard.size()==48 && site.patchRva==site.guardRva+17 &&
+                site.guard[16]==0x3C && site.guard[17]==site.original && site.guard[call]==0xE8,
+                std::string("Unexpected HUD comparison layout: ")+site.name);
+        int32_t relative=0;
+        memcpy(&relative,site.guard.data()+call+1,sizeof(relative));
+        const int64_t next=int64_t(site.guardRva)+int64_t(call)+5;
+        require(next+relative==kCameraGetterRva,std::string("Unexpected HUD camera getter: ")+site.name);
+    }
 }
 void verifyIntroSemantics() {
     const auto& site=kIntroSites.front();size_t i=site.patchRva-site.guardRva;
@@ -131,7 +150,7 @@ void verifyIntroSemantics() {
     const auto compare=hexBytes("83 BE F8 06 00 00 00");
     require(std::equal(compare.begin(),compare.end(),site.guard.begin()+23)&&site.guard[i-1]==0x0f&&site.guard[i]==0x84,"Startup JZ is not immediately preceded by CMP count,0.");
     int32_t relative=0;memcpy(&relative,site.guard.data()+i+1,sizeof(relative));
-    require(int64_t(site.patchRva-1)+6+relative==0x07B59517,"Unexpected startup completion branch target.");
+    require(int64_t(site.patchRva-1)+6+relative==kStartupCompletionRva,"Unexpected startup completion branch target.");
     // CMP x,0 computes x-0=x. The signed-overflow expression is zero for all x.
     for(uint32_t x:{0u,1u,2u,0x7fffffffu,0x80000000u,0xffffffffu}) {
         uint32_t result=x-0u;bool overflow=((x^0u)&(x^result)&0x80000000u)!=0;
@@ -177,7 +196,7 @@ PEInfo filePE(HANDLE file) {
     require(dos.e_magic==IMAGE_DOS_SIGNATURE && dos.e_lfanew>0 && dos.e_lfanew<0x100000, "Invalid DOS/PE header.");
     PEInfo pe{}; pe.header=fileStruct<IMAGE_NT_HEADERS64>(file,dos.e_lfanew);
     require(pe.header.Signature==IMAGE_NT_SIGNATURE && pe.header.FileHeader.Machine==IMAGE_FILE_MACHINE_AMD64 && pe.header.OptionalHeader.Magic==IMAGE_NT_OPTIONAL_HDR64_MAGIC, "Requires a Windows AMD64 PE image.");
-    require(pe.header.OptionalHeader.ImageBase==kImageBase && pe.header.OptionalHeader.SizeOfImage>0x07B59520, "Unexpected executable PE layout.");
+    require(pe.header.OptionalHeader.ImageBase==kImageBase && pe.header.OptionalHeader.SizeOfImage==kExpectedImageSize, "Unexpected executable PE layout.");
     require(pe.header.FileHeader.NumberOfSections>0 && pe.header.FileHeader.NumberOfSections<100, "Invalid PE section count.");
     auto offset=uint64_t(dos.e_lfanew)+24+pe.header.FileHeader.SizeOfOptionalHeader;
     for (unsigned i=0;i<pe.header.FileHeader.NumberOfSections;i++) pe.sections.push_back(fileStruct<IMAGE_SECTION_HEADER>(file,offset+i*sizeof(IMAGE_SECTION_HEADER)));
@@ -201,7 +220,7 @@ void verifyBuildManifest(const fs::path& game, Report& report) {
         require(m[1].str()==kBuild,"Unsupported Steam buildid: "+m[1].str());
         report.line("Steam manifest buildid verified: "+m[1].str()); return;
     }
-    report.line("Steam manifest unavailable; exact SHA256 identifies supported build 26581806.");
+    report.line(std::string("Steam manifest unavailable. Exact SHA256 identifies supported build ")+kBuild+".");
 }
 void verifyFile(HANDLE file, const fs::path& game, Report& report) {
     LARGE_INTEGER size{}; require(GetFileSizeEx(file,&size),"Cannot read executable size.");
@@ -209,6 +228,7 @@ void verifyFile(HANDLE file, const fs::path& game, Report& report) {
     report.line("Computing full executable SHA256..."); report.hash=sha256(file); hashGuard(report.hash);
     auto pe=filePE(file);
     verifyIntroSemantics();
+    verifyHudLayout();
     for (auto& site:startupSites(true)) require(fileRead(file,rawOffset(pe,site.guardRva,site.guard.size()),site.guard.size())==site.guard,std::string("On-disk context mismatch: ")+site.name);
     verifyBuildManifest(game,report); report.verified=true;
     report.line("Exact executable SHA256, x64 PE layout, startup CMP/JZ completion target, and four HUD gate contexts verified.");
@@ -361,7 +381,7 @@ uintptr_t suspendedImageBase(HANDLE process,HANDLE thread) {
     auto dosBytes=remoteRead(process,base,sizeof(IMAGE_DOS_HEADER));IMAGE_DOS_HEADER dos{};memcpy(&dos,dosBytes.data(),sizeof(dos));
     require(dos.e_magic==IMAGE_DOS_SIGNATURE&&dos.e_lfanew>0&&dos.e_lfanew<0x100000,"Child DOS header invalid.");
     auto ntBytes=remoteRead(process,base+dos.e_lfanew,sizeof(IMAGE_NT_HEADERS64));IMAGE_NT_HEADERS64 nt{};memcpy(&nt,ntBytes.data(),sizeof(nt));
-    require(nt.Signature==IMAGE_NT_SIGNATURE&&nt.FileHeader.Machine==IMAGE_FILE_MACHINE_AMD64&&nt.OptionalHeader.ImageBase==kImageBase&&nt.OptionalHeader.SizeOfImage>0x07B59520,"Child PE image mismatch.");
+    require(nt.Signature==IMAGE_NT_SIGNATURE&&nt.FileHeader.Machine==IMAGE_FILE_MACHINE_AMD64&&nt.OptionalHeader.ImageBase==kImageBase&&nt.OptionalHeader.SizeOfImage==kExpectedImageSize,"Child PE image mismatch.");
     PROCESS_PROTECTION_LEVEL_INFORMATION protection{};
     winCheck(GetProcessInformation(process,ProcessProtectionLevelInfo,&protection,sizeof(protection))!=FALSE,"Cannot query child process protection");
     require(protection.ProtectionLevel==PROTECTION_LEVEL_NONE,"Refusing a protected child process.");
@@ -510,8 +530,10 @@ int selfTest(Report& report) {
     require(ipc->ready==1&&ipc->base,"Self-test child did not publish its memory buffer.");
     auto sites=testSites();uintptr_t base=ipc->base;int passed=0;
     auto pass=[&](const char* label){report.line(std::string("PASS: ")+label);passed++;};
+    verifyHudLayout();
+    pass("all four HUD comparisons use the expected camera getter and patch offsets");
     for(size_t i=0;i<kSites.size();i++) {
-        auto& s=kSites[i];require(s.guard[16]==0x3c&&s.guard[17]==s.original,"Self-test unexpected compare opcode.");
+        const auto& s=kSites[i];
         unsigned changedModes=0;
         for(unsigned mode=0;mode<256;mode++) {
             bool before=false,after=false;

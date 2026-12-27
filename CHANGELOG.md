@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.3 - 2026-12-27
+
+- Restore compatibility with Steam build 27524536 after the game update moved the startup and HUD code.
+- Update the executable size, SHA-256, five instruction contexts, and startup completion target. Check the exact PE image size on disk and in the game process.
+- Verify that all four HUD comparisons use the expected camera getter and that each patch targets the comparison immediate. Add a self-test for these checks.
+- Pass installed-build verification and all 22 self-tests. A desktop shortcut launch reached shader compilation with all five changes active in memory. Visual verification of the logo skip and flight HUD remains pending.
+
 ## 0.2.2 - 2026-12-02
 
 - Restore launcher compatibility after the Steam update to build 26581806 changed the executable and moved the startup/HUD code.

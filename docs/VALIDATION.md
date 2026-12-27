@@ -1,6 +1,18 @@
 # Validation and testing scope
 
-## Version 0.2.2, 2 December 2026
+## Version 0.2.3, 27 December 2026
+
+Steam build **27524536** changed the executable to 533,229,168 bytes, SHA-256 `B44172256587EC1C297AE4984575483CF834CE06B716F1B36A64C5805E4B1634`. Running v0.2.2 with `--verify` reproduced the executable size rejection before game startup.
+
+The v0.2.3 executable passed `--verify` on the installed game. Each previous 48-byte context had one match in the main code section after accounting for relative call displacements. Disassembly confirmed that all four HUD checks call the same getter and that the startup branch lands on the state 3 transition before common cleanup. [Patch details](PATCHES.md) list the new addresses. Runtime checks use exact bytes.
+
+All **22 self-tests** passed, including the new check of the camera getter and comparison offsets. A separate test build with the expected getter address deliberately off by one failed both `--verify` and `--self-test` at the first HUD check. The distributed executable uses the verified address.
+
+The desktop shortcut launched the game to the shader compilation screen. The launcher read back the startup patch and four HUD patches as active. The game executable's SHA-256 was unchanged after launch. This check did not establish that logos were skipped or that the title screen, flight instruments, HUD hotkey, transitions, and normal exit worked in-game.
+
+The tested launcher SHA-256 is `D2B9EED7842937EFBCB28101760F21649FCE3FD5368F369CD44C8E39846FE462`. See [PUBLICATION-CHECKS.json](PUBLICATION-CHECKS.json) for the individual tests and hashes.
+
+## Historical version 0.2.2, 2 December 2026
 
 The installed game updated from Steam build 26002268 to 26581806 on 1 December 2026. v0.2.1 refused the changed executable with `Unsupported executable size; a game update may require a newer launcher. No process memory was changed.` before creating a game process.
 
@@ -72,4 +84,4 @@ That frame establishes visibility for v0.1.1, whose four HUD byte changes are id
 
 ## Remaining visual assessment
 
-Using v0.2.2 on build 26581806, launch from the updated desktop shortcut and visually confirm skipped logos and chase-view instruments through changing pitch, bank, heading, speed, and altitude. Compare Ctrl+Alt+F8 enabled/disabled views in the same flight, then check camera cycling, freelook, target tracking, FOV changes, pause/cutscenes, restart, and mission transitions. Check startup skip alone with `--no-hud` as a separate launch mode.
+Using v0.2.3 on build 27524536, launch from the updated desktop shortcut and visually confirm skipped logos and chase-view instruments through changing pitch, bank, heading, speed, and altitude. Compare Ctrl+Alt+F8 enabled/disabled views in the same flight, then check camera cycling, freelook, target tracking, FOV changes, pause/cutscenes, restart, and mission transitions. Check startup skip alone with `--no-hud` as a separate launch mode.
